@@ -1,0 +1,43 @@
+@media screen {
+  .gpa-summary { --gpa-ink: #172554; --gpa-muted: #64748b; --gpa-surface: #fff; --gpa-line: #e2e8f0; --gpa-accent: #0f766e; color: var(--gpa-ink); background: var(--gpa-surface); border: 1px solid var(--gpa-line); border-radius: 1.25rem; padding: clamp(1rem, 3vw, 2rem); box-shadow: 0 12px 35px rgb(15 23 42 / 8%); font-family: system-ui, sans-serif; }
+  .gpa-summary__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .gpa-summary h2, .gpa-summary h3, .gpa-summary p { margin-block: .25rem .75rem; }
+  .gpa-eyebrow { color: var(--gpa-accent); font-weight: 700; }
+  .gpa-summary h2 { font-size: clamp(1.25rem, 3vw, 1.8rem); }
+  .gpa-student { color: var(--gpa-muted); }
+  .gpa-status { border-radius: 999px; padding: .45rem .8rem; font-weight: 700; white-space: nowrap; }
+  .gpa-status.is-pass { color: #166534; background: #dcfce7; }
+  .gpa-status.is-attention { color: #9a3412; background: #ffedd5; }
+  .gpa-hero { display: grid; justify-items: center; gap: .35rem; padding: 1.5rem; margin-block: 1.25rem; border-radius: 1rem; background: linear-gradient(135deg, #ecfdf5, #eff6ff); }
+  .gpa-hero strong { font-size: clamp(2.2rem, 8vw, 3.5rem); line-height: 1.1; color: var(--gpa-accent); font-variant-numeric: tabular-nums; }
+  .gpa-mention { color: var(--gpa-muted); font-weight: 600; }
+  .gpa-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+  .gpa-metrics div, .gpa-term-card { border: 1px solid var(--gpa-line); border-radius: .8rem; padding: .9rem; }
+  .gpa-metrics dt { color: var(--gpa-muted); font-size: .85rem; }
+  .gpa-metrics dd { margin: .35rem 0 0; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .gpa-comparison { margin-block: 1.5rem; }
+  .gpa-term-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .gpa-term-card { display: flex; flex-direction: column; gap: .5rem; color: var(--gpa-muted); }
+  .gpa-term-card strong { color: var(--gpa-ink); font-size: 1.15rem; }
+  .gpa-note { color: #92400e; background: #fffbeb; padding: .75rem; border-radius: .6rem; }
+  .gpa-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+  .gpa-actions button { min-height: 44px; border: 0; border-radius: .65rem; background: var(--gpa-accent); color: white; padding: .65rem 1rem; font: inherit; font-weight: 700; cursor: pointer; }
+  .gpa-actions button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+  @media (max-width: 700px) { .gpa-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .gpa-term-grid { grid-template-columns: 1fr; } .gpa-summary__header { flex-direction: column; } }
+}
+@media (prefers-color-scheme: dark) {
+  .gpa-summary { --gpa-ink: #e2e8f0; --gpa-muted: #94a3b8; --gpa-surface: #0f172a; --gpa-line: #334155; --gpa-accent: #5eead4; }
+  .gpa-hero { background: linear-gradient(135deg, #12332e, #172554); }
+  .gpa-status.is-pass { color: #bbf7d0; background: #14532d; }
+  .gpa-status.is-attention { color: #fed7aa; background: #7c2d12; }
+  .gpa-note { color: #fde68a; background: #422006; }
+}
+@media print {
+  body * { visibility: hidden !important; }
+  .gpa-summary, .gpa-summary * { visibility: visible !important; }
+  .gpa-summary { position: absolute; inset: 0; width: 100%; color: #111 !important; background: #fff !important; border: 0; box-shadow: none; font-family: Arial, sans-serif; }
+  .gpa-actions { display: none !important; }
+  .gpa-term-grid, .gpa-metrics { break-inside: avoid; }
+  @page { size: A4 portrait; margin: 14mm; }
+}
