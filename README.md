@@ -1,39 +1,31 @@
-# Moadal DZ — calculation engine
+# Moadal DZ — Algerian school average calculator core
 
-A framework-independent, strongly typed TypeScript core for school averages across Primary, Middle/BEM, and Secondary/Baccalaureate levels.
+This repository currently contains a TypeScript calculation/state library and reusable Arabic RTL results-summary/report modules. It does **not yet include a complete browser app shell, curriculum dataset, or production bundler**, so `npm run build` emits library JavaScript and declarations rather than a deployable website bundle.
 
 ## Stack and architecture
 
-- **TypeScript** provides compile-time contracts for subject definitions, assessment components, and calculation results.
-- **Vitest** is configured for fast unit tests.
-- `src/config` holds policy defaults (rounding and appreciation bands), while `src/engine` contains validation and pure calculation functions. Curriculum subjects, coefficients, assessment weights, grade, and track are supplied as data, so official changes do not require changing formulas.
-- `tests` covers tier/grade/track scenarios and edge cases.
+- TypeScript strict mode for calculation, state, and persistence contracts.
+- Vitest for engine, report, and state tests.
+- Pure functions in `src/engine` for subject/weighted/trimester/annual averages and labels.
+- `src/state` contains a reducer and versioned, defensive LocalStorage adapter. Persistence is browser-only and debounced by the React hook.
+- `src/components` includes a reusable RTL summary renderer and print styles; curriculum coefficients and weights must be supplied from verified, up-to-date ministry data.
 
-No official subject lists, coefficients, or assessment percentages are asserted here: those can vary by grade and change with ministry guidance. Provide verified curriculum data to the engine as `SubjectDefinition[]` and weights through each definition's `assessmentWeights`.
+## Local development and checks
 
-## Quick use
+Use Node.js 20+ and npm:
 
-```ts
-import { calculateSubjectAverage, calculateWeightedAverage } from './src/index.js';
-
-const subject = calculateSubjectAverage({
-  definition: {
-    id: 'math',
-    name: 'Mathematics',
-    coefficient: 3,
-    assessmentWeights: { coursework: 0.4, exam: 0.6 },
-  },
-  assessments: { coursework: 14, exam: 16 },
-});
-
-const term = calculateWeightedAverage([
-  { name: 'Mathematics', coefficient: 3, average: subject.average },
-]);
+```sh
+npm install
+npm run typecheck
+npm test
+npm run build
 ```
 
-A supplied `averageOverride` takes precedence over component scores. Missing values and invalid inputs are returned as diagnostics rather than silently converted to zero. See `tests/` for full examples.
+To preview the library, consume its generated `dist/` output from a frontend shell. A website deployment requires adding/connecting that shell (for example Vite) and verified curriculum configuration; this repository currently has no `dev` or `preview` script. Deploying only `dist/` as a static website is not sufficient to produce the calculator UI.
 
-## Commands
+## Known limitations
 
-- `npm install`
-- `npm test`
+- No complete grade-entry UI/application entry point or ministry-verified curriculum configurations are present yet.
+- Appreciation thresholds and pass mark are generic defaults and should be confirmed for each school tier.
+- Annual average uses the arithmetic mean of the trimester averages supplied; it cannot encode any alternative official weighting unless the caller implements/provides it.
+- LocalStorage is per browser/device and can be cleared by the user; it is not cloud sync or a backup.
